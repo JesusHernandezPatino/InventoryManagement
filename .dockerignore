@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/TestResults/
+tests/
+docs/
+*.md
+.git/
+.gitignore
+PruebaTecnica_Jesus.pdf

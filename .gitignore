@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.vscode/
+.claude/
+TestResults/
+coveragereport/
+*.user
+*.zip
+*.rar
+.env
+PruebaTecnica_Jesus.pdf
