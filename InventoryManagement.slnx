@@ -4,9 +4,13 @@
     <Project Path="src/Inventory.Application/Inventory.Application.csproj" />
     <Project Path="src/Inventory.Domain/Inventory.Domain.csproj" />
     <Project Path="src/Inventory.Infrastructure/Inventory.Infrastructure.csproj" />
+    <Project Path="src/Inventory.Web/Inventory.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Inventory.Api.FunctionalTests/Inventory.Api.FunctionalTests.csproj" />
+    <Project Path="tests/Inventory.Api.Tests/Inventory.Api.Tests.csproj" />
     <Project Path="tests/Inventory.Application.Tests/Inventory.Application.Tests.csproj" />
     <Project Path="tests/Inventory.Domain.Tests/Inventory.Domain.Tests.csproj" />
+    <Project Path="tests/Inventory.Web.Tests/Inventory.Web.Tests.csproj" />
   </Folder>
 </Solution>

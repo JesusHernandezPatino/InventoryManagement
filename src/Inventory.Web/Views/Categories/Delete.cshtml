@@ -1,0 +1,27 @@
+@model CategoryListItemViewModel
+@{
+    ViewData["Title"] = "Eliminar categoría";
+}
+
+<div class="page-header">
+    <h1>Eliminar categoría</h1>
+</div>
+
+<div class="app-card p-4 col-md-7">
+    <div class="alert alert-warning d-flex align-items-center gap-2">
+        <icon name="alert-triangle"></icon>
+        <div>¿Confirmas que quieres eliminar esta categoría? Si algún producto todavía la referencia, la API rechazará la eliminación.</div>
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-4">Nombre</dt>
+        <dd class="col-sm-8">@Model.Name</dd>
+        <dt class="col-sm-4">Descripción</dt>
+        <dd class="col-sm-8">@Model.Description</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger btn-icon"><icon name="trash"></icon> Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

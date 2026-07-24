@@ -1,0 +1,67 @@
+@using Inventory.Web.Extensions
+@model List<InventoryMovementListItemViewModel>
+@{
+    var product = ViewBag.Product as ProductDto;
+    ViewData["Title"] = $"Movimientos de {product?.Name}";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1>Movimientos de inventario</h1>
+        <p class="text-muted mb-0">Producto: <strong>@product?.Name</strong> (SKU @product?.Sku) — Stock actual: <strong>@product?.Stock</strong></p>
+    </div>
+    <div>
+        <a class="btn btn-success btn-icon" asp-action="CreateIn" asp-route-productId="@product?.Id"><icon name="arrow-down-circle"></icon> Entrada</a>
+        <a class="btn btn-warning btn-icon" asp-action="CreateOut" asp-route-productId="@product?.Id"><icon name="arrow-up-circle"></icon> Salida</a>
+        <a class="btn btn-outline-secondary" asp-controller="Products" asp-action="Index">Volver a Productos</a>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="app-card p-4 text-center text-muted">
+        <icon name="list" class="icon-lg mb-2 d-block mx-auto text-secondary"></icon>
+        Este producto todavía no tiene movimientos registrados.
+    </div>
+}
+else
+{
+    <div class="app-card p-0">
+        <div class="table-responsive">
+            <table class="table app-table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Tipo</th>
+                        <th class="text-end">Cantidad</th>
+                        <th>Motivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movement in Model)
+                    {
+                        <tr>
+                            <td class="text-muted">@movement.CreatedAt.ToMexicoCityTime().ToString("g")</td>
+                            <td class="fw-semibold">@product?.Name <span class="text-muted fw-normal">(@product?.Sku)</span></td>
+                            <td>@product?.CategoryName</td>
+                            <td>
+                                @if (movement.MovementType == MovementType.In)
+                                {
+                                    <span class="badge rounded-pill text-bg-success">Entrada</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">Salida</span>
+                                }
+                            </td>
+                            <td class="text-end fw-semibold">@movement.Quantity</td>
+                            <td>@movement.Reason</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

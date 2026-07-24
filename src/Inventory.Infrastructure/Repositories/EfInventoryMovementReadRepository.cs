@@ -26,4 +26,8 @@ public sealed class EfInventoryMovementReadRepository : IInventoryMovementReadRe
 
         return new PagedResult<InventoryMovementDto>(items, totalCount, page, pageSize);
     }
+    public Task<bool> ExistsForProductAsync(int productId, CancellationToken cancellationToken)
+    {
+        return _dbContext.InventoryMovements.AsNoTracking().AnyAsync(movement => movement.ProductId == productId, cancellationToken);
+    }
 }

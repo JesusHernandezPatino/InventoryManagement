@@ -69,9 +69,10 @@ public sealed class ProductsController : ControllerBase
 
         return Ok(result);
     }
-    /// <summary>Deletes a product.</summary>
+    /// <summary>Deletes a product. Fails if any inventory movement still references it.</summary>
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteProduct(int id)

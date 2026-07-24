@@ -1,0 +1,47 @@
+@model ProductEditViewModel
+@{
+    ViewData["Title"] = "Editar producto";
+}
+
+<div class="page-header">
+    <h1>Editar producto</h1>
+</div>
+
+<div class="app-card p-4 col-md-7">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Sku" />
+        <div class="mb-3">
+            <label asp-for="CategoryId" class="form-label"></label>
+            <select asp-for="CategoryId" asp-items="Model.CategoryOptions" class="form-select"></select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">SKU</label>
+            <input value="@Model.Sku" class="form-control" disabled />
+            <div class="form-text">El SKU no se puede modificar.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control" type="number" step="any" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Stock actual</label>
+            <input value="@Model.CurrentStock" class="form-control" disabled />
+            <div class="form-text">El stock solo cambia mediante un movimiento de inventario.</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-icon"><icon name="check-circle"></icon> Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

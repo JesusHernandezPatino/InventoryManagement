@@ -1,0 +1,33 @@
+@model ProductListItemViewModel
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+
+<div class="page-header">
+    <h1>Eliminar producto</h1>
+</div>
+
+<div class="app-card p-4 col-md-7">
+    <div class="alert alert-warning d-flex align-items-center gap-2">
+        <icon name="alert-triangle"></icon>
+        <div>¿Confirmas que quieres eliminar este producto? Esta acción no se puede deshacer.</div>
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-4">SKU</dt>
+        <dd class="col-sm-8">@Model.Sku</dd>
+        <dt class="col-sm-4">Nombre producto</dt>
+        <dd class="col-sm-8">@Model.Name</dd>
+        <dt class="col-sm-4">Categoría</dt>
+        <dd class="col-sm-8">@Model.CategoryName</dd>
+        <dt class="col-sm-4">Precio</dt>
+        <dd class="col-sm-8">@Model.Price.ToString("C")</dd>
+        <dt class="col-sm-4">Stock</dt>
+        <dd class="col-sm-8">@Model.Stock</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger btn-icon"><icon name="trash"></icon> Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

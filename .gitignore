@@ -10,3 +10,5 @@ coveragereport/
 *.rar
 .env
 PruebaTecnica_Jesus.pdf
+secrets/*.txt
+!secrets/*.txt.example

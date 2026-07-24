@@ -4,7 +4,7 @@ services:
     container_name: inventory-sqlserver
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: ${DB_SA_PASSWORD:-Your_password123!}
+      MSSQL_SA_PASSWORD: ${DB_SA_PASSWORD:?debes definir DB_SA_PASSWORD en tu archivo .env (ver .env.example) — no hay valor por defecto}
     ports:
       - "1433:1433"
     volumes:
@@ -27,15 +27,45 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=InventoryDb;User Id=sa;Password=${DB_SA_PASSWORD:-Your_password123!};TrustServerCertificate=True;"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=InventoryDb;User Id=sa;Password=${DB_SA_PASSWORD:?debes definir DB_SA_PASSWORD en tu archivo .env};TrustServerCertificate=True;"
       OAuth__ClientId: ${OAUTH_CLIENT_ID:-inventory-client}
-      OAuth__ClientSecret: ${OAUTH_CLIENT_SECRET:-change-me-in-production}
-      OAuth__SigningKey: ${OAUTH_SIGNING_KEY:-please-change-this-signing-key-in-production-32chars}
       OAuth__Issuer: inventory-api
       OAuth__Audience: inventory-api
       OAuth__AccessTokenLifetimeMinutes: "60"
+      # Secretos reales (OAuth__ClientSecret, OAuth__SigningKey) NO viajan por variables de entorno:
+      # se leen de /run/secrets vía Docker secrets (ver bloque "secrets" abajo) o, si KeyVault__Uri
+      # está definido, directamente desde Azure Key Vault (ver docs/architecture-decisions.md ADR-9).
+      KeyVault__Uri: ${KEYVAULT_URI:-}
+      KeyVault__TenantId: ${KEYVAULT_TENANT_ID:-}
+      KeyVault__ClientId: ${KEYVAULT_CLIENT_ID:-}
     ports:
       - "8080:8080"
+    secrets:
+      - source: oauth_client_secret
+        target: OAuth__ClientSecret
+      - source: oauth_signing_key
+        target: OAuth__SigningKey
+      - source: keyvault_client_secret
+        target: KeyVault__ClientSecret
+    networks:
+      - inventory-network
+  web:
+    build:
+      context: .
+      dockerfile: src/Inventory.Web/Dockerfile
+    container_name: inventory-web
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Api__BaseUrl: "http://api:8080"
+      OAuth__ClientId: ${OAUTH_CLIENT_ID:-inventory-client}
+    ports:
+      - "8081:8081"
+    secrets:
+      - source: oauth_client_secret
+        target: OAuth__ClientSecret
     networks:
       - inventory-network
 
@@ -45,3 +75,11 @@ networks:
 
 volumes:
   sqlserver-data:
+
+secrets:
+  oauth_client_secret:
+    file: ./secrets/oauth_client_secret.txt
+  oauth_signing_key:
+    file: ./secrets/oauth_signing_key.txt
+  keyvault_client_secret:
+    file: ./secrets/keyvault_client_secret.txt

@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using FluentValidation;
 using Inventory.Domain.Exceptions;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Inventory.Api.Middleware;
 
@@ -32,7 +33,13 @@ public sealed class ExceptionHandlingMiddleware
             _logger.LogError(exception, "Unhandled exception while processing {Method} {Path}", context.Request.Method, context.Request.Path);
         context.Response.ContentType = "application/problem+json";
         context.Response.StatusCode = statusCode;
-        var problem = new { title, status = statusCode, detail };
+        var problem = new ProblemDetails
+        {
+            Title = title,
+            Status = statusCode,
+            Detail = detail,
+            Instance = context.Request.Path,
+        };
 
         return context.Response.WriteAsync(JsonSerializer.Serialize(problem));
     }

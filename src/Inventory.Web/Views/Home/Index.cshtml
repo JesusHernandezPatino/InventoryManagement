@@ -1,0 +1,91 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="page-header">
+    <h1 class="display-6">Gestión de Inventario</h1>
+    <p class="text-muted mb-0">Interfaz web que consume la API propia de Inventory Management vía HTTP (OAuth2 Client Credentials).</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="app-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="icon-badge">
+                <icon name="box" class="icon-lg"></icon>
+            </div>
+            <div>
+                <div class="kpi-value">@Model.TotalProducts</div>
+                <div class="kpi-label">Productos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="app-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="icon-badge icon-badge-slate">
+                <icon name="tag" class="icon-lg"></icon>
+            </div>
+            <div>
+                <div class="kpi-value">@Model.TotalCategories</div>
+                <div class="kpi-label">Categorías</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="app-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="icon-badge icon-badge-warning">
+                <icon name="alert-triangle" class="icon-lg"></icon>
+            </div>
+            <div>
+                <div class="kpi-value">@Model.LowStockCount</div>
+                <div class="kpi-label">Stock bajo (&lt; 10)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="app-card h-100 p-3 d-flex align-items-center gap-3">
+            <div class="icon-badge icon-badge-success">
+                <icon name="wallet" class="icon-lg"></icon>
+            </div>
+            <div>
+                <div class="kpi-value">@Model.TotalInventoryValue.ToString("C")</div>
+                <div class="kpi-label">Valor de inventario</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="app-card app-card-hover h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+                <div class="icon-badge icon-badge-slate">
+                    <icon name="tag" class="icon-lg"></icon>
+                </div>
+                <div class="flex-grow-1">
+                    <h5 class="mb-1">1. Categorías</h5>
+                    <p class="text-muted mb-3">Listar, crear, editar y eliminar categorías de producto. Crea al menos una antes de dar de alta productos.</p>
+                    <a class="btn btn-primary btn-icon" asp-controller="Categories" asp-action="Index">
+                        Ir a Categorías <icon name="arrow-right"></icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="app-card app-card-hover h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+                <div class="icon-badge">
+                    <icon name="box" class="icon-lg"></icon>
+                </div>
+                <div class="flex-grow-1">
+                    <h5 class="mb-1">2. Productos</h5>
+                    <p class="text-muted mb-3">Listar, crear, editar y eliminar productos. Registrar movimientos de inventario.</p>
+                    <a class="btn btn-primary btn-icon" asp-controller="Products" asp-action="Index">
+                        Ir a Productos <icon name="arrow-right"></icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
